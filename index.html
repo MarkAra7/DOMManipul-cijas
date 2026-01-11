@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Document</title>
+</head>
+<body>
+<h1>DOM manipulācijas</h1>
+<input type="text" id="key" />
+<button>Darīt</button>
+<p id="output"></p>
+
+<ul class="lists todos"></ul>
+
+<ul class="lists names">
+<li>Anna</li>
+<li>John</li>
+<li>Antra</li>
+</ul>
+
+<script>
+person = {
+name: "Anna",
+age: 32,
+eyeColor: "blue",
+isStudent: false,
+};
+
+// meklējam elementus DOM kokā
+const inputField = document.getElementById("key");
+const submitButton = document.querySelector("button");
+const outputContainer = document.querySelector("#output");
+const todoList = document.querySelector(".lists");
+
+submitButton.addEventListener("click", handleClick);
+
+function handleClick() {
+outputContainer.innerHTML = `<h3>Output: ${
+person[inputField.value]
+}</h3>`;
+
+// const li = document.createElement("li");
+// li.innerText = inputField.value;
+// todoList.appendChild(li);
+
+listItemTemplate = `<li>${inputField.value}<button class='delete'>X</button></li>`;
+todoList.innerHTML += listItemTemplate;
+}
+
+todoList.addEventListener("click", function (e) {
+  // check if we clicked on the delete button
+  if (e.target.classList.contains("delete")) {
+    // remove the <li> that contains this button
+    e.target.parentElement.remove();
+  }
+});
+</script>
+</body>
+</html>
